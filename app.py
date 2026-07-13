@@ -1,9 +1,14 @@
+import os
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
+
 import streamlit as st
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import linear_kernel
 
-st.set_page_config(page_title="Game Recommendation System", layout="centered")
+st.set_page_config(page_title="Game Recommendation System", page_icon="🎮", layout="centered")
 
 
 @st.cache_data
@@ -37,9 +42,9 @@ def recommend(game_title, df, cosine_sim, indices, n=5):
 df = load_data()
 cosine_sim, indices = build_model(df)
 
-st.title("Game Recommendation System")
+st.title("🎮 Game Recommendation System")
 st.markdown(
-    "Sistem rekomendasi game berbasis **content-based filtering** - "
+    "Sistem rekomendasi game berbasis **content-based filtering** — "
     "menggunakan **TF-IDF Vectorization** dan **Cosine Similarity** "
     "untuk mencari game dengan genre & kategori paling mirip."
 )
